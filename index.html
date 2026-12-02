@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A playful weekly planner for Penelope.">
+<title>Penelope’s Week</title>
+<link rel="stylesheet" href="style.css">
+<script src="planner.js" defer></script>
+</head>
+<body>
+<header class="top"><div class="bar"><div class="brand"><span aria-hidden="true">✦</span> Penelope’s Week</div><button id="today" class="outline">Today</button></div></header>
+<main>
+<section class="hero">
+<div><h1>Hi, Penelope!</h1><p>What adventures are we up to this week?</p></div>
+<div class="sky" aria-hidden="true"><span class="spark one">✦</span><span class="spark two">✧</span><span class="spark three">✦</span><span class="rainbow"></span><span class="cloud left"></span><span class="cloud right"></span></div>
+</section>
+<section class="week" aria-labelledby="week-title">
+<div class="week-head"><div><h2 id="week-title">Your week</h2><p id="range"></p></div><div class="nav"><button id="prev" class="outline">Previous<span class="wide"> week</span></button><button id="next" class="outline">Next<span class="wide"> week</span></button></div></div>
+<div id="days" class="days" role="group" aria-label="Choose a day"></div>
+</section>
+<div class="layout">
+<section class="agenda" aria-labelledby="day-title">
+<div class="agenda-head"><div><p class="date" id="day-date"></p><h2 id="day-title"></h2></div><button class="primary" id="add">＋ Add activity</button></div>
+<div id="activities"></div>
+</section>
+<aside class="tomorrow"><span class="moon" aria-hidden="true">☾</span><h2>Plan tomorrow</h2><p id="prompt"></p><button id="plan" class="moon-button">＋ Add for tomorrow</button></aside>
+</div>
+</main>
+<dialog id="editor" aria-labelledby="editor-title">
+<form id="form">
+<div class="agenda-head"><h2 id="editor-title">Add activity</h2><button type="button" id="close" class="outline" aria-label="Close">×</button></div>
+<p id="editor-date" class="date"></p>
+<label>Activity name<input name="title" required maxlength="80" placeholder="Read a story"></label>
+<div class="fields"><label>Time (optional)<select name="time"><option value="">No time</option></select></label><label>Kind of activity<select name="kind"><option>School</option><option>Home</option><option>Class</option><option>Playdate</option><option>Other</option></select></label></div>
+<label class="repeat-toggle"><input name="weekly" type="checkbox"> Repeat every week</label>
+<fieldset id="repeat-days" hidden><legend>Repeat on</legend><div id="weekday-options"></div></fieldset>
+<p id="repeat-note" class="date" hidden>Changes apply to the whole series.</p>
+<div class="actions"><button type="button" id="remove" class="outline" hidden>Delete activity</button><button class="primary">Save activity</button></div>
+</form>
+</dialog>
+<div id="notice" role="status"></div>
+</body>
+</html>

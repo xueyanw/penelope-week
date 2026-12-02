@@ -1,0 +1,71 @@
+*{box-sizing:border-box}
+:root{font-family:"Avenir Next",Avenir,system-ui,sans-serif;color:#2b2149;background:#faf8ff;font-synthesis:none;--purple:#643cc0;--muted:#625778;--border:#e6dff2}
+body{margin:0}
+button,input,select{font:inherit}
+button{cursor:pointer;font-weight:750;min-height:44px}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #925ce8;outline-offset:3px}
+.top{background:#fff;border-bottom:1px solid var(--border)}
+.bar,main{max-width:1120px;margin:auto;padding-inline:24px}
+.bar{height:71px;display:flex;align-items:center;justify-content:space-between}
+.brand{font-size:1.15rem;font-weight:850;display:flex;align-items:center;gap:11px}
+.brand span{display:grid;place-items:center;background:#eee4ff;color:#7141ca;border-radius:12px;width:38px;height:38px;font-size:1.4rem}
+.outline,.primary,.moon-button{border-radius:12px;padding:8px 15px}
+.outline{color:#55349b;background:white;border:1px solid var(--border)}
+.outline:hover{background:#f2ebff}
+.primary{background:var(--purple);color:white;border:1px solid transparent}
+.primary:hover{background:#5127a7}
+main{padding-top:28px;padding-bottom:50px}
+.hero{background:linear-gradient(110deg,#eedfff 10%,#f3e7ff 61%,#ffe6f4);border:1px solid #ebdafb;border-radius:25px;min-height:195px;position:relative;overflow:hidden;display:flex;align-items:center;padding:30px 40px}
+.hero>div:first-child{position:relative;z-index:1}
+h1,h2,p{margin:0}
+h1{font-size:clamp(2.6rem,6vw,4.35rem);line-height:1.03;letter-spacing:-.06em;font-weight:900;color:#392260}
+.hero p{font-size:1.14rem;color:#594479;margin-top:11px;font-weight:550}
+.sky{position:absolute;right:5%;top:16px;width:300px;height:165px}
+.rainbow{position:absolute;bottom:25px;left:59px;width:185px;height:93px;border-radius:185px 185px 0 0;background:radial-gradient(circle at 50% 100%,transparent 0 34%,#9f87ed 35% 43%,#8dd6e0 44% 54%,#a7e2bf 55% 64%,#ffdf8f 65% 74%,#f9aeac 75% 85%,#ee87b4 86% 100%)}
+.cloud{position:absolute;bottom:14px;width:88px;height:25px;border-radius:40px;background:#fff;box-shadow:0 5px 0 #e9d7f3}
+.cloud::before,.cloud::after{content:"";position:absolute;border-radius:50%;background:white;bottom:4px}
+.cloud::before{width:35px;height:35px;left:11px}.cloud::after{width:43px;height:42px;right:9px}
+.left{left:19px}.right{right:12px}
+.spark{position:absolute;color:#9366d5;font-size:25px}.one{top:22px;left:35px}.two{top:3px;right:52px}.three{top:49px;right:9px;color:#c96ba7}
+.week{margin-top:29px}
+.week-head,.agenda-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+h2{font-size:1.55rem;line-height:1.15;letter-spacing:-.035em}
+#range,.date{color:var(--muted);font-size:.91rem;font-weight:650}
+#range{margin-top:5px}
+.nav{display:flex;gap:8px}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;margin-top:15px}
+.day{border:1px solid var(--border);background:white;color:#4c3a67;border-radius:14px;text-align:left;padding:10px 11px;min-width:0;min-height:86px;display:grid;gap:3px}
+.day:hover{background:#f7f0ff}
+.day[aria-pressed=true]{background:#eee2ff;border-color:#9667e1;color:#48218b;box-shadow:inset 0 0 0 1px #9667e1}
+.day strong{font-size:1.15rem}.day small{color:var(--muted);font-size:.79rem}.day .weekday{font-size:.9rem}
+.layout{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(250px,1fr);gap:19px;margin-top:22px;align-items:start}
+.agenda,.tomorrow{border-radius:20px;padding:22px;border:1px solid var(--border)}
+.agenda{background:white}
+.agenda-head h2{margin-top:4px}
+#activities{margin-top:16px;display:grid;gap:8px}
+.activity{display:grid;grid-template-columns:39px minmax(0,1fr) auto;align-items:center;gap:11px;width:100%;border:0;border-radius:11px;padding:8px 11px;background:var(--tint);color:#302447;text-align:left}
+.activity:hover{box-shadow:inset 0 0 0 2px #9d80cf}
+.icon{display:grid;place-items:center;background:#ffffffbf;border-radius:9px;height:36px;font-size:1.2rem}
+.activity small{display:block;color:#5f526e;font-size:.78rem;font-weight:650}.activity time{font-size:.85rem;color:#54436d}
+.empty{padding:19px;background:#faf7ff;border-radius:12px;color:var(--muted)}
+.tomorrow{background:#31204f;color:white;border-color:#31204f}
+.moon{display:grid;place-items:center;background:#51406f;color:#ffde93;width:42px;height:42px;border-radius:13px;font-size:2rem;margin-bottom:11px;line-height:1}
+.tomorrow p{color:#eee3ff;margin:9px 0 15px;line-height:1.45}
+.moon-button{background:#eedfff;border:0;color:#472677}
+.moon-button:hover{background:white}
+dialog{color:inherit;border:1px solid var(--border);border-radius:20px;padding:24px;width:min(450px,calc(100% - 26px));box-shadow:0 15px 70px #29164c42}
+dialog::backdrop{background:#28194780}
+form label{display:grid;gap:5px;font-weight:700;margin-top:14px}
+form input,form select{min-width:0;width:100%;padding:9px;border:1px solid #b9aacd;border-radius:9px;color:inherit;background:white;min-height:44px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.actions{display:flex;justify-content:flex-end;gap:9px;margin-top:18px}
+#notice:not(:empty){position:fixed;bottom:15px;left:50%;transform:translateX(-50%);background:#31204f;color:white;padding:10px 15px;border-radius:10px;text-align:center;z-index:2}
+@media(max-width:740px){.layout{grid-template-columns:1fr}.hero{padding:27px 22px}.sky{right:0;transform:scale(.75);transform-origin:right center}.hero p{max-width:240px}.days{gap:5px}.day{padding:7px 5px;text-align:center}.bar,main{padding-inline:14px}}
+@media(max-width:480px){.hero{min-height:155px}.sky{opacity:.65;right:-15px;top:25px;transform:scale(.48)}.hero p{font-size:1rem;max-width:180px}.wide{display:none}.day small{font-size:.72rem}.day .weekday{font-size:.8rem}.agenda,.tomorrow{padding:15px}.activity{gap:6px}.day{min-height:73px}}
+form .repeat-toggle{display:flex;align-items:center;gap:9px}
+form input[type=checkbox]{width:18px;min-height:18px;accent-color:var(--purple);margin:0}
+#repeat-days{min-width:0;margin:12px 0;padding:8px 10px;border:1px solid var(--border);border-radius:12px}
+#repeat-days legend{font-weight:700;padding:0 4px}
+#weekday-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(39px,1fr));gap:4px}
+form .weekday-option{margin:0;min-height:44px;place-items:center;padding:4px;font-size:.85rem;cursor:pointer}
+#repeat-note{margin-top:12px}
