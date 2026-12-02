@@ -39,6 +39,59 @@ function dateKey(date) {
     .map(value => String(value).padStart(2, "0")).join("-");
 }
 
+const challenges = [
+  ["🌙", "Be in bed by 8:15 p.m."],
+  ["🍽️", "Finish dinner within 30 minutes"],
+  ["🤸", "Stretch for 20 minutes"],
+  ["📚", "Read 2 books"],
+];
+const starsKey = "penelope-challenge-stars-v1";
+const starButton = get("earn-star");
+
+function renderChallenge() {
+  const today = new Date();
+  const day = Date.UTC(today.getFullYear(), today.getMonth(), today.getDate()) / 86_400_000;
+  const [icon, task] = challenges[((day % challenges.length) + challenges.length) % challenges.length];
+  let count = 0;
+  let completed = false;
+  try {
+    for (let index = 0; index < localStorage.length; index++) {
+      const key = localStorage.key(index);
+      if (key?.startsWith(starsKey + ":")) count++;
+    }
+    completed = localStorage.getItem(`${starsKey}:${dateKey(today)}`) === "earned";
+    get("star-error").hidden = true;
+  } catch {
+    get("star-error").textContent = "Stars can’t be saved because browser storage is unavailable.";
+    get("star-error").hidden = false;
+  }
+  get("challenge-icon").textContent = icon;
+  get("challenge-task").textContent = task;
+  const total = `⭐ ${count} ${count === 1 ? "star" : "stars"} earned`;
+  if (get("star-count").textContent !== total) get("star-count").textContent = total;
+  starButton.textContent = completed ? "Star earned! ⭐" : "I did it! ⭐";
+  starButton.disabled = completed || !get("star-error").hidden;
+  starButton.dataset.date = dateKey(today);
+}
+
+starButton.addEventListener("click", () => {
+  const today = dateKey(new Date());
+  if (today !== starButton.dataset.date) {
+    renderChallenge();
+    return;
+  }
+  try {
+    localStorage.setItem(`${starsKey}:${today}`, "earned");
+    renderChallenge();
+  } catch {
+    get("star-error").textContent = "Your star couldn’t be saved. Try again.";
+    get("star-error").hidden = false;
+  }
+});
+window.addEventListener("storage", event => {
+  if (event.key === null || event.key.startsWith(starsKey + ":")) renderChallenge();
+});
+
 let selected = new Date();
 let editDate;
 let editing;
@@ -264,6 +317,15 @@ get("plan").addEventListener("click", () => openEditor(shift(new Date(), 1)));
 get("today").addEventListener("click", () => { selected = new Date(); render(); });
 get("prev").addEventListener("click", () => { selected = shift(selected, -7); render(); });
 get("next").addEventListener("click", () => { selected = shift(selected, 7); render(); });
-document.addEventListener("visibilitychange", () => { if (!document.hidden) render(); });
-setInterval(renderPrompt, 30_000);
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden) {
+    render();
+    renderChallenge();
+  }
+});
+setInterval(() => {
+  renderPrompt();
+  renderChallenge();
+}, 30_000);
 render();
+renderChallenge();

@@ -69,3 +69,12 @@ form input[type=checkbox]{width:18px;min-height:18px;accent-color:var(--purple);
 #weekday-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(39px,1fr));gap:4px}
 form .weekday-option{margin:0;min-height:44px;place-items:center;padding:4px;font-size:.85rem;cursor:pointer}
 #repeat-note{margin-top:12px}
+.challenge{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:16px;margin-top:18px;padding:17px 20px;background:#fff1ca;border:1px solid #f2d28e;border-radius:20px}
+.challenge-icon{display:grid;place-items:center;width:53px;height:53px;background:#fffbec;border-radius:15px;font-size:1.75rem}
+.challenge h2{font-size:1.1rem;color:#633c13}
+.challenge-copy p{font-size:1.2rem;font-weight:800;margin-top:4px;line-height:1.25}
+.challenge-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.star-count{font-weight:800;color:#633c13}
+#earn-star:disabled{background:#e0f3dd;color:#28542e;cursor:default}
+#star-error{grid-column:1/-1;color:#733611}
+@media(max-width:600px){.challenge{grid-template-columns:auto minmax(0,1fr);gap:10px;padding:14px}.challenge-actions{grid-column:1/-1;justify-content:space-between}}
