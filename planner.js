@@ -40,10 +40,10 @@ function dateKey(date) {
 }
 
 const challenges = [
-  ["🌙", "Be in bed by 8:15 p.m."],
-  ["🍽️", "Finish dinner within 30 minutes"],
-  ["🤸", "Stretch for 20 minutes"],
-  ["📚", "Read 2 books"],
+  ["🌙", "Did you snuggle into bed by 8:15 tonight?"],
+  ["🍽️", "Did you gobble up your dinner in 30 minutes today?"],
+  ["🤸", "Did you stretch like a cat for 20 minutes today?"],
+  ["📚", "Did you go on 2 book adventures today?"],
 ];
 const starsKey = "penelope-challenge-stars-v1";
 const starButton = get("earn-star");
