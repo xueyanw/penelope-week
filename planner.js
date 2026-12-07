@@ -47,6 +47,10 @@ const challenges = [
   ["💧", "Did you sip your way through 2 cups of water today?"],
   ["🤝", "Did you say hello and make a new friend today?"],
   ["🎹", "Did your fingers dance on the piano keys while you practiced today?"],
+  ["🧸", "Did you tuck five toys back into their homes today?"],
+  ["🔎", "Did you spot three things outside that made you say “Whoa!” today?"],
+  ["✨", "Did you tell someone one thing that made you proud today?"],
+  ["💌", "Did you do one little thing to make someone smile today?"],
 ];
 const starsKey = "penelope-challenge-stars-v1";
 const starButton = get("earn-star");
