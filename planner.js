@@ -44,6 +44,9 @@ const challenges = [
   ["🍽️", "Did you gobble up your dinner in 30 minutes today?"],
   ["🤸", "Did you stretch like a cat for 20 minutes today?"],
   ["📚", "Did you go on 2 book adventures today?"],
+  ["💧", "Did you sip your way through 2 cups of water today?"],
+  ["🤝", "Did you say hello and make a new friend today?"],
+  ["🎹", "Did your fingers dance on the piano keys while you practiced today?"],
 ];
 const starsKey = "penelope-challenge-stars-v1";
 const starButton = get("earn-star");
